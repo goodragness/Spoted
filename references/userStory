@@ -1,0 +1,21 @@
+
+
+owner's suer story:
+the user should be able to create album drive folder and invite ppl to the album
+the user should be able to change the access style of the user of the album
+the user should be able to share the album and define the responsibilities of the ppl in teh group.
+the owbner should be able to see all the ppl in the album with whom it's shared.
+the owner should be able to upload all teh photos to the album
+the owner can CRUD the album
+the owner should be able to share the album using the link.
+the owner can define who can view al the photos or who can view photos of themselves.
+the user should be able to create folder and add albums to it or create albums.
+the user should be able to move albums toa  group.
+
+the user's user story:
+1. thge user should be able to access the album using the link
+the user should be able to clicka photo and upload to the web app.
+the user should be able to access all of their photos from the album where their photo matched.
+on given the rights, teh uer can slo delete their photo from their album
+on given the rights, the user can also view others photos as well.
+the user should be able to add their name to the photo as well.

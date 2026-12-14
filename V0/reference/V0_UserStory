@@ -1,0 +1,44 @@
+Epic
+
+As an event photographer,
+I want to organise my event photos into folders and
+described albums, so that they're ready to share with
+guests in a later version.
+
+S1. Create a folder
+As an owner, I want to create a folder, so that related albums stay together.
+
+A folder name is required.
+The new folder appears in my library straight away.
+A new folder starts empty.
+
+
+S2. Open a folder
+As an owner, I want to open a folder and see the albums inside it, so that I can find an event's albums quickly.
+
+It shows every album in the folder, with each album's name and description.
+An empty folder shows a "Create album" prompt.
+
+
+S3. Create an album
+As an owner, I want to give a new album a name and a description, so that people know what the album is about.
+
+Name and description are both required.
+I can't save while either one is empty.
+The new album appears in my library.
+
+
+S4. Create an album inside a folder
+As an owner, I want to create an album directly inside a folder, so that I don't have to move it afterwards.
+
+It uses the same fields and rules as S3.
+The album appears inside that folder, not in the library root.
+
+S5. Move an album into a folder
+As an owner, I want to move an album I already made into a folder, so that I can organise albums I created earlier.
+
+I choose the folder from a list.
+The album moves together with all its photos.
+The album no longer appears in the library root.
+
+
