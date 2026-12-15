@@ -11,11 +11,30 @@ function CreateNewFolderWindow({ onCreate, onAddAlbum, onCancel }: CreateNewFold
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         const trimmed = name.trim();
         if (!trimmed) return;
-        onCreate({ name: trimmed, description: description.trim() });
+        // onCreate({ name: trimmed, description: description.trim() });
+        // try sending an http request to the abckend so that it can creaate an actuall
+        // folder and album data.
+        try{
+            const res = await fetch("http://localhost:4000/api/folders/create" , {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({name:trimmed , desc:description.trim()}),
+            });
+            if (!res.ok){
+                const data = await res.json().catch(()=> ({}));
+                throw new Error(data.error || `Request failed (${res.status}`);
+            }
+            const folder = await res.json();
+            onCreate({ name: folder.name, description: folder.desc });
+        }
+        catch (err){
+            console.error("Failed to create a new folder", err);
+
+        }
     }
 
     return (

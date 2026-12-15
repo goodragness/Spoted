@@ -13,16 +13,41 @@ function CreateNewAlbumWindow({ folderId = null, onCreate, onBack }: CreateNewAl
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         const trimmed = name.trim();
         if (!trimmed) return;
-        onCreate({
-            id: crypto.randomUUID(),
-            name: trimmed,
-            description: description.trim(),
-            folderId,
-        });
+
+    //     sending an http request to the endpoint via the registed route in the server
+        try{
+            const res = await fetch("http://localhost:4000/api/albums/create", {
+                method:"POST",
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({name:trimmed , desc:description.trim()}),
+            });
+
+        //     if somethign breaks and the backend throws an error:
+        //     then capturing the error and throwing it to teh catch block
+            if(!res.ok){
+                // getting teh data from teh abckend's response
+
+                //     throwing the error after abstracting the error form the body:
+                const data = await res.json().catch(() => ({}));
+                throw new Error(data.error || `Request failed (${res.status})`);
+
+                console.log("Error creating new album");
+            }
+            const album = await res.json();
+            onCreate({
+                id: crypto.randomUUID(),
+                name: trimmed,
+                description: description.trim(),
+                folderId,
+            });
+        }
+        catch (err){
+            console.log("Error creating new album ",err);
+        }
     }
 
     return (
