@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import type { Folder } from "../types/folder";
 import type { Album } from "../types/album";
 import CreateWindow from "./createWindow";
@@ -90,12 +91,15 @@ function Gallary() {
                 <p>No albums yet.</p>
             ) : (
                 <ul>
-                    {albums.map((album) => (
-                        <li key={album.id}>
-                            <strong>{album.name}</strong>
-                            <p>{album.description}</p>
-                        </li>
-                    ))}
+                    {albums.map((album) => {
+                        // each album is shown as its URL, e.g. http://localhost:5173/albums/3
+                        const path = `/albums/${album.id}`;
+                        return (
+                            <li key={album.id}>
+                                <Link to={path}>{window.location.origin + path}</Link>
+                            </li>
+                        );
+                    })}
                 </ul>
             )}
         </div>

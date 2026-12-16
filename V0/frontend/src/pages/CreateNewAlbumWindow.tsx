@@ -38,10 +38,11 @@ function CreateNewAlbumWindow({ folderId = null, onCreate, onBack }: CreateNewAl
                 console.log("Error creating new album");
             }
             const album = await res.json();
+            // use the album the backend saved, so the id matches the database (AID)
             onCreate({
-                id: crypto.randomUUID(),
-                name: trimmed,
-                description: description.trim(),
+                id: String(album.id),
+                name: album.name,
+                description: album.desc,
                 folderId,
             });
         }
@@ -65,7 +66,7 @@ function CreateNewAlbumWindow({ folderId = null, onCreate, onBack }: CreateNewAl
                     required
                 />
             </div>
-w
+
             <div>
                 <label htmlFor="album-description">Description:</label>
                 <textarea

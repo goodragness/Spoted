@@ -7,6 +7,7 @@ import {
 // imorting functions from all the files
 
 import Gallary from "./pages/Gallary";
+import AlbumPage from "./pages/AlbumPage";
 
 function App() {
     return (
@@ -17,6 +18,9 @@ function App() {
                         <Route
                             path="/"
                             element={<Gallary/>}/>
+                        <Route
+                            path="/albums/:albumId"
+                            element={<AlbumPage/>}/>
                     </Routes>
                 </div>
             </BrowserRouter>
